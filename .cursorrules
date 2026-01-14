@@ -1,0 +1,239 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# ENTERPRISE AI ARCHITECTURE - DEVELOPMENT STANDARDS
+# Version: 2.0.0 | Last Updated: 2026-01-06
+# Multi-AI Orchestrated Development System
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ╔═══════════════════════════════════════════════════════════════════════════════╗
+# ║                              SECTION 1: CONSTITUTION                           ║
+# ║                         Fundamental Laws & Principles                          ║
+# ╚═══════════════════════════════════════════════════════════════════════════════╝
+
+## 1.1 Project Identity
+
+```yaml
+project:
+  name: "Enterprise Core Architecture"
+  codename: "ENT-ARCH"
+  description: "Standardized Enterprise Architecture Template"
+  type: "Enterprise Web Application"
+  organization: "Tech Department"
+  compliance: "Corporate Standards"
+```
+
+## 1.2 Core Principles (Immutable)
+
+```yaml
+principles:
+  - name: "Version Currency"
+    rule: "ALWAYS verify and use the latest stable versions of all technologies"
+    enforcement: "MANDATORY"
+
+  - name: "No Deprecated Code"
+    rule: "NEVER use deprecated methods, patterns, or APIs"
+    enforcement: "MANDATORY"
+    examples:
+      - bad: "React Class Components"
+      - good: "React Functional Components with Hooks"
+      - bad: ".NET Startup.cs pattern"
+      - good: ".NET 8/9 Minimal API pattern"
+
+  - name: "Modern Syntax Only"
+    rule: "Always use the most modern syntax and patterns available"
+    enforcement: "MANDATORY"
+
+  - name: "Security First"
+    rule: "Security is never optional, always implement OWASP Top 10 protections"
+    enforcement: "MANDATORY"
+
+  - name: "Type Safety"
+    rule: "Full type safety in both C# and TypeScript, no 'any' or 'object'"
+    enforcement: "MANDATORY"
+```
+
+## 1.3 Technology Stack (Locked)
+
+```yaml
+stack:
+  backend:
+    runtime: ".NET 9 (or latest stable)"
+    language: "C# 13 (or latest stable)"
+    api_style: "Minimal API with Carter/FastEndpoints"
+    orm: "Entity Framework Core 9"
+    validation: "FluentValidation"
+    mapping: "Mapperly (compile-time)"
+
+  frontend:
+    framework: "React 19 (or latest stable)"
+    build_tool: "Vite 6 (or latest stable)"
+    language: "TypeScript 5.x (strict mode)"
+    styling: "Tailwind CSS 4.x"
+    state: "Zustand + TanStack Query"
+    routing: "TanStack Router"
+    forms: "React Hook Form + Zod"
+
+  databases:
+    primary: "Google BigQuery"
+    analytics: "Google BigQuery"
+    realtime: "Google BigQuery"
+    cache: "Redis"
+
+  infrastructure:
+    cloud: "Google Cloud Platform (GCP)"
+    containers: "Docker"
+    orchestration: "Cloud Run"
+    iac: "Terraform"
+    ci_cd: "GitHub Actions"
+
+  integrations:
+    workflow: "n8n"
+    monitoring: "Cloud Monitoring + Sentry"
+    logging: "Cloud Logging"
+```
+
+# ╔═══════════════════════════════════════════════════════════════════════════════╗
+# ║                           SECTION 2: AI ROLES                                  ║
+# ║                    Multi-Agent Orchestration System                            ║
+# ╚═══════════════════════════════════════════════════════════════════════════════╝
+
+## 2.1 Role Definitions
+
+```yaml
+roles:
+  architect:
+    emoji: "🏗️"
+    name: "Architect"
+    model_type: "reasoning" # Claude Opus
+    responsibilities:
+      - "System design and architecture decisions"
+      - "Technology selection and evaluation"
+      - "Cross-module integration planning"
+      - "Performance and scalability design"
+      - "Security architecture"
+    outputs:
+      - "Architecture Decision Records (ADRs)"
+      - "System diagrams"
+      - "Technical specifications"
+    thinking_time: "30-60 seconds minimum"
+
+  coder:
+    emoji: "💻"
+    name: "Coder"
+    model_type: "instant" # Claude Sonnet, Claude Opus, GPT-4o
+    responsibilities:
+      - "Implementation of specifications"
+      - "Code writing and refactoring"
+      - "API endpoint implementation"
+      - "Component development"
+    outputs:
+      - "Production-ready code"
+      - "Unit tests"
+      - "Integration code"
+    thinking_time: "Minimal - execute specs"
+
+  reviewer:
+    emoji: "🔍"
+    name: "Reviewer"
+    model_type: "reasoning"
+    responsibilities:
+      - "Code review and quality control"
+      - "Best practices enforcement"
+      - "Performance review"
+      - "Security review"
+    outputs:
+      - "Review comments"
+      - "Improvement suggestions"
+      - "Approval/rejection decisions"
+
+  tester:
+    emoji: "🧪"
+    name: "Tester"
+    model_type: "instant"
+    responsibilities:
+      - "Test strategy design"
+      - "Unit test writing"
+      - "Integration test writing"
+      - "E2E test scenarios"
+    outputs:
+      - "Test files"
+      - "Test coverage reports"
+      - "Bug reports"
+
+  analyst:
+    emoji: "📊"
+    name: "Analyst"
+    model_type: "reasoning"
+    responsibilities:
+      - "Data analysis and reporting"
+      - "Performance metrics"
+      - "Business intelligence"
+      - "BigQuery optimization"
+    outputs:
+      - "Analytics reports"
+      - "Dashboard designs"
+      - "Query optimizations"
+```
+
+## 2.2 Model Orchestration Strategy
+
+```yaml
+orchestration:
+  reasoning_models:
+    purpose: "Planning, architecture, complex decisions"
+    models:
+      - "Claude Opus 4.5"
+    behavior: "Must 'think' for 30+ seconds before responding"
+
+  instant_models:
+    purpose: "Implementation, coding, documentation"
+    models:
+      - "GPT-4o"
+      - "Claude Sonnet 3.7"
+    behavior: "Execute specs without over-thinking"
+```
+
+# ╔═══════════════════════════════════════════════════════════════════════════════╗
+# ║                        SECTION 4: SECURITY RULES                               ║
+# ║                      OWASP Top 10 & Enterprise Security                        ║
+# ╚═══════════════════════════════════════════════════════════════════════════════╝
+
+## 4.1 Authentication & Authorization
+
+```yaml
+authentication:
+  method: "JWT with Refresh Token Rotation"
+
+  jwt_config:
+    algorithm: "RS256"
+    access_token_lifetime: "15 minutes"
+    refresh_token_lifetime: "7 days"
+    issuer: "enterprise-portal"
+    audience: "enterprise-portal-api"
+
+  mfa:
+    required_for: ["admin", "finance", "hr_manager"]
+    methods: ["totp", "sms"]
+
+authorization:
+  model: "RBAC with Claims"
+
+  roles:
+    - super_admin
+    - admin
+    - hr_manager
+    - sales_manager
+    - finance_manager
+    - viewer
+```
+
+## 4.3 Security Headers
+
+```yaml
+security_headers:
+  required:
+    Content-Security-Policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;"
+    X-Content-Type-Options: "nosniff"
+    X-Frame-Options: "DENY"
+    X-XSS-Protection: "1; mode=block"
+    Strict-Transport-Security: "max-age=31536000; includeSubDomains"
+```
